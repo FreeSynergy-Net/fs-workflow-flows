@@ -1,0 +1,3 @@
+# One line per package (`fs-blueprint package set`): KIND|FOLDER|SPDX|LICENCE-FILE[,...]|REQUIRES[,...]
+# The folder `workflows/` is made by packaging/stage.sh from fs-tool-release at the pin in packaging/fs-tool-release.pin; it is not stored in this repo.
+workflows|workflows|MIT OR Apache-2.0|LICENSE-MIT,LICENSE-APACHE|fs-module-workflow

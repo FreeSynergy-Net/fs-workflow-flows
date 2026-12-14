@@ -1,0 +1,29 @@
+# Runs on every push, tags too (the release waits for the run of its tag). A set repo has no Cargo.toml and no scaffold.toml, so the shared Cargo/data gate does not fit (same as fs-sounds).
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: english names (file names are ASCII, lower case or the usual upper-case docs)
+        run: |
+          set -euo pipefail
+          bad=$(git ls-files | LC_ALL=C grep -P '[^\x00-\x7F]' || true)
+          [[ -z "$bad" ]] || { echo "::error::non-ASCII file names: $bad"; exit 1; }
+      - name: public text (no secrets, no private paths in tracked text)
+        run: |
+          set -euo pipefail
+          if git grep -n -I -E '(/home/|/srv/FreeSynergy|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,})' -- . ':!.github'; then echo "::error::internal path or secret in a tracked file"; exit 1; fi
+      - name: markdown lint
+        run: npx --yes markdownlint-cli2@0.18.1 "**/*.md"
+      - name: sets.list names an existing licence file and a staging script
+        run: |
+          set -euo pipefail
+          test -x packaging/stage.sh && test -f LICENSE-MIT && test -f LICENSE-APACHE && grep -q '^workflows|workflows|' packaging/sets.list

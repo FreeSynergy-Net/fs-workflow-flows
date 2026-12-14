@@ -1,0 +1,24 @@
+# Release of the data package fs-workflow-flows on a version tag: ONE noarch RPM from packaging/sets.list (kind workflows of `fs-blueprint package set`), version = tag.
+# The pin is fs-tool-release main cf908a3c1ebe8a560e8dbb1b4fb6334bc5eeebf8, which contains the set kind `workflows` (checked with git merge-base --is-ancestor).
+# OPEN: the reusable workflow has no step that runs packaging/stage.sh before packaging; see CHECKLIST.md. Until that is solved a tag fails at `package set` (folder workflows missing); nothing is published.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+  attestations: write
+  packages: write
+jobs:
+  release:
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@cf908a3c1ebe8a560e8dbb1b4fb6334bc5eeebf8
+    with:
+      kind: data
+      name: fs-workflow-flows
+      binaries: ""
+      macos: false
+      windows-targets: ""   # noarch data for the Linux host module; no Windows package
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
