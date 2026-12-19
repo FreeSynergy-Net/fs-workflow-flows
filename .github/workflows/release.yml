@@ -1,6 +1,5 @@
 # Release of the data package fs-workflow-flows on a version tag: ONE noarch RPM from packaging/sets.list (kind workflows of `fs-blueprint package set`), version = tag.
-# The pin is fs-tool-release main cf908a3c1ebe8a560e8dbb1b4fb6334bc5eeebf8, which contains the set kind `workflows` (checked with git merge-base --is-ancestor).
-# OPEN: the reusable workflow has no step that runs packaging/stage.sh before packaging; see CHECKLIST.md. Until that is solved a tag fails at `package set` (folder workflows missing); nothing is published.
+# The pin is fs-tool-release 7c8d7706 (branch unreviewed/neutral-check-index; main 55aca0ac lacks its stale-index fix). It contains the set kind `workflows` and the optional packaging/stage.sh step (a6600181, in main). Re-pin to main once 7c8d7706 has landed.
 name: release
 on:
   push: { tags: ["v*"] }
@@ -12,7 +11,7 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@cf908a3c1ebe8a560e8dbb1b4fb6334bc5eeebf8
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@7c8d7706bd8bc5cdbc2d47cfa91c2b1fb4bf8153
     with:
       kind: data
       name: fs-workflow-flows

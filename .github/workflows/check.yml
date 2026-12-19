@@ -27,3 +27,5 @@ jobs:
         run: |
           set -euo pipefail
           test -x packaging/stage.sh && test -f LICENSE-MIT && test -f LICENSE-APACHE && grep -q '^workflows|workflows|' packaging/sets.list
+      - name: staged flow files match the committed digest (packaging/flows.sha256)
+        run: bash packaging/stage.sh
