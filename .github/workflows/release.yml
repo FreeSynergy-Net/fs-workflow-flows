@@ -1,5 +1,5 @@
 # Release of the data package fs-workflow-flows on a version tag: ONE noarch RPM from packaging/sets.list (kind workflows of `fs-blueprint package set`), version = tag.
-# The pin is fs-tool-release 7c8d7706 (branch unreviewed/neutral-check-index; main 55aca0ac lacks its stale-index fix). It contains the set kind `workflows` and the optional packaging/stage.sh step (a6600181, in main). Re-pin to main once 7c8d7706 has landed.
+# The pin is fs-tool-release main 7c8d7706 (landed 19.12.; contains the set kind `workflows` and the optional packaging/stage.sh step a6600181). Same rev as the other callers of this repo.
 name: release
 on:
   push: { tags: ["v*"] }
@@ -17,7 +17,7 @@ jobs:
       name: fs-workflow-flows
       binaries: ""
       macos: false
-      windows-targets: ""   # noarch data for the Linux host module; no Windows package
+      windows-targets: "x86_64"   # Windows stays on: fs-module-workflow ships a Windows MSI, so its Windows users need the flows too (tool gap: see CHECKLIST)
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
