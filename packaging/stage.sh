@@ -8,7 +8,7 @@ here=$(cd "$(dirname "$0")/.." && pwd); pin=$(cat "$here/packaging/fs-tool-relea
 [[ "$pin" =~ ^[0-9a-f]{40}$ ]] || { echo "pin is not a full sha: $pin" >&2; exit 1; }
 src=${1:-}
 if [[ -z "$src" ]]; then
-  src=$(mktemp -d -p "${RUNNER_TEMP:-$here}"); git -C "$src" init -q
+  src=$(mktemp -d -p "${RUNNER_TEMP:-$here}"); trap 'rm -rf "$src"' EXIT; git -C "$src" init -q
   git -C "$src" fetch -q --depth 1 https://github.com/FreeSynergy-Net/fs-tool-release "$pin"; git -C "$src" checkout -q FETCH_HEAD
 fi
 [[ "$(git -C "$src" rev-parse HEAD)" == "$pin" ]] || { echo "checkout is not at the pin $pin" >&2; exit 1; }
