@@ -15,3 +15,5 @@
 - [ ] 21.12. Publish the flow files to origin · Origin repository is empty; the 73 flow files and workflow-aliases.tsv are reported but not visible there
 - [ ] 21.12. Release staging gap · the reusable release workflow has no step before packaging that copies the flow files from the tool repo, so a tag would fail
 - [ ] 21.12. Verify the 73-workflow demo path · Reported only; no release yet
+- [ ] 21.12. Data package spec and local build of 73 flow files plus the alias table · The set kind builds one package into the workflows folder and requires the module; the local build verified the listing; a release-setup branch is pushed (no tag). (started)
+- [ ] 21.12. Flows package has no Windows package yet · The package set step makes RPM only and the package msi step needs a scaffold file, so the flows set repo has no Windows package; the first tag is expected to fail on the Windows leg. (decision needed)
