@@ -1,17 +1,19 @@
 # Open work - fs-workflow-flows
 
+Sorted 25.12.2026: 12 open lines became 8; every closed line says why and keeps its first words, nothing is deleted. Open lines end in their class: REAL (doable now), WAITS <owner>, DECISION, LATER.
+
 - [x] 14.12. Staging before packaging: done 19.12. - the tool runs the optional `packaging/stage.sh` before `package set` (fs-tool-release a6600181); flows by full sha plus committed digest, nothing copied.
 - [x] 14.12. Release key: GPG_PRIVATE_KEY / GPG_PASSPHRASE are reachable by this repo (organization secrets visible to it, 19.12.).
-- [ ] 14.12. Test `fs-blueprint package set workflows workflows` on the staged folder (stage.sh itself is tested 19.12.: 78 files, digest matches): run 19.12. with fs-blueprint at 7c8d7706, see the report; the first tag run repeats it.
-- [ ] 14.12. First tag v0.0.1 (C5), after the staging step exists and the check run is green.
+- [ ] 14.12. Test `fs-blueprint package set workflows workflows` on the staged folder (stage.sh itself is tested 19.12.: 78 files, digest matches): run 19.12. with fs-blueprint at 7c8d7706, see the report; the first tag run repeats it. · sorted 25.12.: WAITS first tag run
+- [ ] 14.12. First tag v0.0.1, after the staging step exists and the check run is green. · sorted 25.12.: WAITS gates (line 13)
 - [x] 14.12. Re-pin release.yml to fs-tool-release main once 7c8d7706 has landed: done 19.12. (main = 7c8d7706). Bump the flow pin + digest (`FS_STAGE_UPDATE_DIGEST=1 packaging/stage.sh`) at each flows round.
-- [ ] 19.12. Windows package: Windows stays ON (`windows-targets: x86_64`, fs-module-workflow ships an MSI). TOOL GAP (fs-tool-release): `fs-blueprint package set` writes only the noarch RPM and `package msi data` reads scaffold.toml, so a set repo (packaging/sets.list, no scaffold.toml) gets no Windows MSI; add `package set ... --msi` (same file list as the RPM, WiX layout) and let the release `data` plan use it for a set repo. Until then the first tag run is expected to fail on the Windows leg.
-- [ ] 19.12. Windows check: `_windows-check.yml` knows data mode only for scaffold.toml repos; a set repo has no Cargo.toml and no scaffold.toml, so this repo runs its own `windows` job in check.yml (legal Windows names, windows-2022). TOOL CARD: data mode for a set repo (packaging/sets.list) in `_windows-check.yml`, then use the shared caller.
-- [ ] 21.12. Decision: own check workflow or a set-repo mode in the shared check; and whether to use the current tool pin or wait for the next pin round · the own check covers public text, markdown and file names; the shared check fails on set repos (decision needed)
-- [ ] 21.12. Flow count in the README is wrong · the tool repo holds 77 flow files, not 73; the README must state the count generically
-- [ ] 21.12. Flows package first tag and release pin · the package set step has not been run on the host; the first tag is open; the release caller must be re-pinned to main after the tool commit lands
-- [ ] 21.12. Gates before the flows tag · four checks named in one joint list: committer identity, Windows enabled, a local package-set run, and organisation signing secrets reachable from the release
-- [ ] 21.12. Identity job is a copy · The `check.yml` identity job in fs-workflow-flows is a copy and must become the shared caller
-- [ ] 21.12. Publish the flow files to origin · Origin repository is empty; the 73 flow files and workflow-aliases.tsv are reported but not visible there
-- [ ] 21.12. Release staging gap · the reusable release workflow has no step before packaging that copies the flow files from the tool repo, so a tag would fail
-- [ ] 21.12. Verify the 73-workflow demo path · Reported only; no release yet
+- [ ] 19.12. Windows package: Windows stays ON (`windows-targets: x86_64`, fs-module-workflow ships an MSI). TOOL GAP (fs-tool-release): `fs-blueprint package set` writes only the noarch RPM and `package msi data` reads scaffold.toml, so a set repo (packaging/sets.list, no scaffold.toml) gets no Windows MSI; add `package set ... --msi` (same file list as the RPM, WiX layout) and let the release `data` plan use it for a set repo. Until then the first tag run is expected to fail on the Windows leg. · sorted 25.12.: WAITS tool (set repo packages an MSI)
+- [ ] 19.12. Windows check: `_windows-check.yml` knows data mode only for scaffold.toml repos; a set repo has no Cargo.toml and no scaffold.toml, so this repo runs its own `windows` job in check.yml (legal Windows names, windows-2022). TOOL CARD: data mode for a set repo (packaging/sets.list) in `_windows-check.yml`, then use the shared caller. · sorted 25.12.: WAITS tool (data mode for set repos)
+- [ ] 21.12. Decision: own check workflow or a set-repo mode in the shared check; and whether to use the current tool pin or wait for the next pin round · the own check covers public text, markdown and file names; the shared check fails on set repos (decision needed) · sorted 25.12.: DECISION own check or shared set-repo mode (the own check runs today)
+- [x] 25.12. CLOSED (done: the README names no count (checked 25.12.)): 21.12. Flow count in the README is wrong · the tool repo holds 77 flow files, not 73; the README must state th...
+- [x] 25.12. CLOSED (duplicate of line 6 (first tag)): 21.12. Flows package first tag and release pin · the package set step has not been run on the host; the first...
+- [ ] 21.12. Gates before the flows tag · four checks named in one joint list: committer identity, Windows enabled, a local package-set run, and organisation signing secrets reachable from the release · sorted 25.12.: WAITS identity, Windows, package-set run, org secrets
+- [ ] 21.12. Identity job is a copy · The `check.yml` identity job in fs-workflow-flows is a copy and must become the shared caller · sorted 25.12.: WAITS tool (shared caller)
+- [x] 25.12. CLOSED (stale: the flows are staged from the tool repo by stage.sh, nothing is copied (decided 19.12.)): 21.12. Publish the flow files to origin · Origin repository is empty; the 73 flow files and workflow-aliases.t...
+- [x] 25.12. CLOSED (done: stage.sh runs before packaging (tool a6600181)): 21.12. Release staging gap · the reusable release workflow has no step before packaging that copies the flow f...
+- [ ] 21.12. Verify the 73-workflow demo path · Reported only; no release yet · sorted 25.12.: WAITS first tag
