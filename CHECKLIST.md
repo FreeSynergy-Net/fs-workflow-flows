@@ -1,6 +1,6 @@
 # Open work - fs-workflow-flows
 
-Sorted 25.12.2026: 12 open lines became 8; every closed line says why and keeps its first words, nothing is deleted. Open lines end in their class: REAL (doable now), WAITS <owner>, DECISION, LATER.
+Sorted 25.12.2026: 12 open lines became 8; every closed line says why and keeps its first words, nothing is deleted. Open lines end in their class: REAL (doable now), WAITS and the owner, DECISION, LATER.
 
 - [x] 14.12. Staging before packaging: done 19.12. - the tool runs the optional `packaging/stage.sh` before `package set` (fs-tool-release a6600181); flows by full sha plus committed digest, nothing copied.
 - [x] 14.12. Release key: GPG_PRIVATE_KEY / GPG_PASSPHRASE are reachable by this repo (organization secrets visible to it, 19.12.).
